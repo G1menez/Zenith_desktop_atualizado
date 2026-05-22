@@ -1,0 +1,253 @@
+.register-container {
+  background-color: #052e16;
+  
+  padding-top: 90px;
+  padding-bottom: 120px;
+
+  display: flex;
+  justify-content: center;
+  
+  min-height: 100vh;
+  height: auto;          /* 🔥 importante */
+}
+
+/* HEADER FIXO */
+.register-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 70px;
+  background: rgba(0, 255, 140, 0.08);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(0,255,140,0.2);
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 20px;
+  color: #00ff8c;
+  font-weight: 600;
+  z-index: 100;
+}
+
+.register-header button {
+  background: none;
+  border: none;
+  color: #00ff8c;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.register-header h1 {
+  font-size: 20px;
+  margin: 0;
+  padding-left: 40px;
+}
+
+/* CARD */
+.register-card {
+  width: 420px;
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0,255,140,0.2);
+  box-shadow: 0 10px 40px rgba(0, 255, 140, 0.15);
+  color: white;
+}
+
+/* INPUTS */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #86efac;
+}
+
+.input-group input,
+.input-group select {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,255,140,0.2);
+  background: rgba(0,0,0,0.3);
+  color: white;
+  outline: none;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #00ff8c;
+}
+
+/* BOTÃO */
+.btn-submit {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  background: linear-gradient(90deg, #00ff8c, #00c896);
+  color: #052e16;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,255,140,0.4);
+}
+
+/* Desktop redesign for the standalone farm registration route */
+.farm-register-page {
+  min-height: 100vh;
+  padding: 34px;
+  display: grid;
+  grid-template-columns: minmax(300px, 0.72fr) minmax(620px, 1.28fr);
+  gap: 22px;
+  align-items: stretch;
+  background:
+    linear-gradient(rgba(6, 16, 13, 0.78), rgba(6, 16, 13, 0.94)),
+    url("/assets/image/Fundo_intro.png") center / cover fixed;
+  color: #eefcf7;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.farm-register-page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(111, 255, 206, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111, 255, 206, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.farm-register-header,
+.farm-register-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(9, 20, 17, 0.96), rgba(5, 13, 11, 0.94));
+  border: 1px solid rgba(111, 255, 206, 0.16);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.farm-register-header {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(100vh - 68px);
+}
+
+.farm-register-header::after {
+  content: "Gerencie os dados da propriedade com precisao operacional.";
+  max-width: 320px;
+  color: #93aaa4;
+  line-height: 1.55;
+  font-weight: 600;
+}
+
+.farm-register-header button {
+  width: fit-content;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(111, 255, 206, 0.22);
+  background: rgba(255, 255, 255, 0.045);
+  color: #2cf795;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.farm-register-header h1 {
+  margin: auto 0 18px;
+  max-width: 330px;
+  font-size: clamp(2.35rem, 4vw, 4.6rem);
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.farm-register-card {
+  padding: 30px;
+  align-self: start;
+}
+
+.farm-register-card form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.farm-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.farm-input-group:first-child,
+.farm-register-card .btn-submit {
+  grid-column: 1 / -1;
+}
+
+.farm-input-group label {
+  color: #a9bdb7;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.farm-input-group input,
+.farm-input-group select {
+  width: 100%;
+  min-height: 52px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #eefcf7;
+  outline: none;
+}
+
+.farm-input-group input:focus,
+.farm-input-group select:focus {
+  border-color: #2cf795;
+  box-shadow: 0 0 0 3px rgba(44, 247, 149, 0.11);
+}
+
+.farm-register-card .btn-submit {
+  min-height: 52px;
+  margin: 8px 0 0;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2cf795, #81ffd1);
+  color: #03120c;
+  font-weight: 900;
+}
+
+@media (max-width: 980px) {
+  .farm-register-page {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .farm-register-header {
+    min-height: auto;
+    gap: 22px;
+  }
+
+  .farm-register-header h1 {
+    margin: 0;
+  }
+
+  .farm-register-card form {
+    grid-template-columns: 1fr;
+  }
+}
